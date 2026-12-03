@@ -1,0 +1,90 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClientFlow CRM</title>
+  <link rel="stylesheet" href="/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/estilo.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main id="acesso" class="entrada">
+    <div class="card acesso-card">
+      <div class="marca"><span class="monograma">CF</span> ClientFlow CRM</div>
+      <h1 id="titulo-acesso" class="mt-4">Acesso do atendente</h1>
+      <form id="form-acesso" hidden>
+        <label class="form-label" for="usuario">Usuário</label>
+        <input id="usuario" name="usuario" class="form-control mb-3" autocomplete="username" minlength="3" maxlength="60" required>
+        <label class="form-label" for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" class="form-control" minlength="6" maxlength="128" required>
+        <div id="ajuda-senha" class="form-text" hidden>Use pelo menos 6 caracteres.</div>
+        <button id="botao-acesso" class="btn btn-primary w-100 mt-4">Entrar</button>
+      </form>
+      <p id="erro-acesso" class="text-danger mt-3 mb-0" role="alert" hidden></p>
+    </div>
+  </main>
+  <div id="sistema" class="estrutura" hidden>
+    <aside class="lateral">
+      <div class="marca"><span class="monograma">CF</span> ClientFlow CRM</div>
+      <nav aria-label="Menu principal">
+        <button data-tela="painel">Dashboard</button>
+        <button data-tela="clientes">Clientes</button>
+        <button data-tela="compras">Compras</button>
+      </nav>
+      <div class="conta">
+        <span id="usuario-ativo"></span>
+        <button id="sair" type="button" class="btn btn-outline-light btn-sm">Sair</button>
+      </div>
+    </aside>
+    <main class="conteudo">
+      <header class="cabecalho"><h1 id="titulo" tabindex="-1"></h1><p id="subtitulo"></p></header>
+      <div id="aviso" class="alert" role="status" hidden></div>
+      <section id="painel" hidden><div id="indicadores" class="indicadores"></div></section>
+      <section id="clientes" hidden>
+        <form id="form-cliente" class="card bloco">
+          <h2>Novo cliente</h2>
+          <div class="row g-3 align-items-end">
+            <div class="col-md"><label class="form-label" for="nome">Nome completo</label><input id="nome" name="nome" autocomplete="name" class="form-control" maxlength="120" required></div>
+            <div class="col-md"><label class="form-label" for="cpf">CPF</label><input id="cpf" name="cpf" class="form-control" maxlength="14" required placeholder="000.000.000-00" inputmode="numeric"></div>
+            <div class="col-md"><label class="form-label" for="telefone">Telefone com DDD</label><input id="telefone" name="telefone" autocomplete="tel" type="tel" class="form-control" maxlength="24" required></div>
+            <div class="col-md-auto"><button class="btn btn-primary">Cadastrar cliente</button></div>
+          </div>
+        </form>
+        <div class="card bloco">
+          <h2>Lista de clientes</h2>
+          <form id="busca" class="busca mb-3">
+            <label class="visually-hidden" for="cpf-busca">Buscar por CPF</label>
+            <input id="cpf-busca" name="cpf" class="form-control" placeholder="Buscar por CPF" maxlength="14" required>
+            <button class="btn btn-primary">Buscar</button>
+            <button id="limpar" class="btn btn-outline-secondary" type="button">Limpar</button>
+          </form>
+          <div id="lista-clientes"></div>
+        </div>
+      </section>
+      <section id="compras" hidden>
+        <form id="form-compra" class="card bloco">
+          <h2>Nova compra</h2>
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label" for="clienteId">Cliente</label><select id="clienteId" name="clienteId" class="form-select" required></select></div>
+            <div class="col-md-6"><label class="form-label" for="descricao">Descrição do item</label><input id="descricao" name="descricao" class="form-control" required maxlength="160"></div>
+            <div class="col-md-6"><label class="form-label" for="valor">Valor (R$)</label><input id="valor" name="valor" class="form-control" inputmode="decimal" placeholder="0,00" required maxlength="12"></div>
+            <div class="col-md-6"><label class="form-label" for="data">Data da compra</label><input id="data" name="data" type="date" class="form-control" required></div>
+          </div>
+          <div class="mt-3"><button class="btn btn-primary">Registrar compra</button></div>
+        </form>
+        <div class="card bloco"><h2>Compras registradas</h2><div id="lista-compras"></div></div>
+      </section>
+      <section id="historico" hidden>
+        <button id="voltar" class="btn btn-outline-secondary mb-3">Voltar para clientes</button>
+        <div class="card bloco">
+          <h2 id="nome-historico"></h2>
+          <p id="dados-historico" class="text-secondary"></p>
+          <p class="total">Total gasto <strong id="total-historico"></strong></p>
+          <div id="lista-historico"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

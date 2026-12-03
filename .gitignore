@@ -1,0 +1,38 @@
+# Dependências e compilação
+node_modules/
+.npm-cache/
+dist/
+*.exe
+*.msi
+*.msix
+
+# Configuração e credenciais locais
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Bancos de dados e arquivos auxiliares
+data/
+*.sqlite*
+*.sqlite3*
+*.db
+*.db-*
+*.db3*
+*.s3db*
+
+# Temporários, logs e arquivos do sistema
+tmp/
+temp/
+*.tmp
+*.temp
+*.log
+*.swp
+*.bak
+.DS_Store
+Thumbs.db
+Desktop.ini

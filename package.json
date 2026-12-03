@@ -1,0 +1,57 @@
+{
+  "name": "clientflow-crm",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "desktop": "electron .",
+    "build:win": "node build/windows.cjs"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.3",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "electron": "42.11.18",
+    "electron-builder": "26.18.0"
+  },
+  "description": "Sistema acad?mico de gest?o de clientes e compras",
+  "author": "Davi Arthur Altino de Souza",
+  "productName": "ClientFlow CRM",
+  "main": "electron.js",
+  "build": {
+    "appId": "br.com.clientflow.crm",
+    "executableName": "ClientFlow",
+    "files": [
+      "electron.js",
+      "server.js",
+      "banco.js",
+      "ClienteService.js",
+      "public/**/*",
+      "build/icon.ico"
+    ],
+    "npmRebuild": false,
+    "publish": null,
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "ClientFlow.exe",
+      "unpackDirName": false
+    },
+    "electronFuses": {
+      "runAsNode": false
+    }
+  }
+}
