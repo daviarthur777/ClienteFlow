@@ -1,4 +1,7 @@
-﻿# ClientFlow CRM
+# ClientFlow CRM
+
+> **[Baixar ClientFlow CRM pronto para uso — Windows 64 bits](https://github.com/daviarthur777/ClienteFlow/releases/download/v1.0.0/ClientFlow-Pronto-Para-Uso.zip)**
+> Extraia o ZIP e abra `ClientFlow.exe` com um clique duplo. O pacote inclui instruções de demonstração.
 
 CRM local para pequenas empresas, desenvolvido como projeto acadêmico de Análise e Desenvolvimento de Sistemas. Reúne cadastros de clientes, registros de compras e consultas de histórico em uma interface que funciona no navegador ou como aplicativo portátil para Windows.
 
